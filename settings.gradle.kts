@@ -24,5 +24,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "Reduction"
 include(":app")
+project(":app").projectDir = file("platform/android")
 include(":desktop")
 include(":shared")

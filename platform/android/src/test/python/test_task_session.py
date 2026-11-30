@@ -1,4 +1,4 @@
-"""Run with python3 -m unittest discover -s app/src/test/python."""
+"""Run with python3 -m unittest discover -s platform/android/src/test/python."""
 import concurrent.futures
 import importlib.util
 import io

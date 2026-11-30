@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(here, '../../app/src/main/assets');
+const root = path.resolve(here, '../../platform/android/src/main/assets');
 const screenshots = path.join(here, 'screenshots');
 const chrome = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const mime = {

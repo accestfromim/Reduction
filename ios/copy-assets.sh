@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SOURCE="$SRCROOT/../app/src/main/assets"
+SOURCE="$SRCROOT/../platform/android/src/main/assets"
 DEST="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
 mkdir -p "$DEST/WebAssets" "$DEST/Harness"
 for name in index.html css js vendor article; do

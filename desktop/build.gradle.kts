@@ -5,7 +5,7 @@ plugins {
     application
 }
 
-val core = "../app/src/main/java"
+val core = "../platform/android/src/main/java"
 
 sourceSets {
     main {
@@ -41,10 +41,10 @@ sourceSets {
             include("com/mindtravel/reduction/hardware/pc/PcProfile.kt")
         }
         resources {
-            srcDir("../app/src/main/resources")
+            srcDir("../platform/android/src/main/resources")
             // The page, the scripts that run sub agents, and the bundled cue recordings, as the phone has them.
-            srcDir("../app/src/main/assets")
-            srcDir("../app/src/main/res/raw")
+            srcDir("../platform/android/src/main/assets")
+            srcDir("../platform/android/src/main/res/raw")
             exclude("kws/**", "kws-en/**", "vad/**", "tts-aishell3/**")
         }
     }

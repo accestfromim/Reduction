@@ -65,7 +65,7 @@ class WavPcmTest {
     @Test
     fun theBundledCuesAreValid() {
         val raw = generateSequence(File("").absoluteFile) { it.parentFile }
-            .map { File(it, "app/src/main/res/raw") }
+            .map { File(it, "platform/android/src/main/res/raw") }
             .plus(File("src/main/res/raw"))
             .first { it.isDirectory }
         val cues = raw.listFiles { file -> file.name.startsWith("ack_") }!!.sortedBy { it.name }

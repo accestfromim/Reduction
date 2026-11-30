@@ -1,6 +1,6 @@
 .gradle/
 build/
-app/build/
+platform/android/build/
 dist/
 backup/
 .kotlin/
@@ -22,9 +22,9 @@ local.env
 *.pem
 
 # Models and the speech library: fetched by tools/models/fetch-models.sh, not kept here
-app/libs/
-app/src/main/assets/kws/
-app/src/main/assets/kws-en/
-app/src/main/assets/vad/
-app/src/main/assets/tts-aishell3/
+platform/android/libs/
+platform/android/src/main/assets/kws/
+platform/android/src/main/assets/kws-en/
+platform/android/src/main/assets/vad/
+platform/android/src/main/assets/tts-aishell3/
 .models/

@@ -39,10 +39,10 @@ build_android_package release "$STEP" :app:testReleaseUnitTest :app:lintRelease
 python3 - <<'PY'
 import glob, re, sys
 tests = failures = 0
-for path in glob.glob('app/build/test-results/testReleaseUnitTest/*.xml'):
+for path in glob.glob('platform/android/build/test-results/testReleaseUnitTest/*.xml'):
     m = re.search(r'tests="(\d+)" skipped="\d+" failures="(\d+)" errors="(\d+)"', open(path, encoding='utf-8').read(600))
     tests += int(m[1]); failures += int(m[2]) + int(m[3])
-lint = len(re.findall(r'severity="(Error|Fatal)"', open('app/build/reports/lint-results-release.xml', encoding='utf-8').read()))
+lint = len(re.findall(r'severity="(Error|Fatal)"', open('platform/android/build/reports/lint-results-release.xml', encoding='utf-8').read()))
 print(f'{tests} tests, {failures} failed; {lint} lint errors')
 sys.exit(1 if failures or lint else 0)
 PY
@@ -65,7 +65,7 @@ echo "== live check"
 for attempt in 1 2 3; do
   REDUCTION_UPDATE_MANIFEST="$MANIFEST_URL" REDUCTION_INSTALLED_APK="$PWD/dist/Reduction-v$OLD.apk" \
     $GRADLE -q :app:testReleaseUnitTest --tests '*UpdateFlowTest*' >/dev/null 2>&1 || true
-  if grep -q 'tests="1" skipped="0" failures="0" errors="0"' app/build/test-results/testReleaseUnitTest/TEST-*UpdateFlowTest.xml; then
+  if grep -q 'tests="1" skipped="0" failures="0" errors="0"' platform/android/build/test-results/testReleaseUnitTest/TEST-*UpdateFlowTest.xml; then
     echo "published $NEW: a phone on $OLD updates to it through the patch"
     exit 0
   fi

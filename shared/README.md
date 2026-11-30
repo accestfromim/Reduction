@@ -13,7 +13,7 @@ bash tools/models/fetch-models.sh
 ./gradlew --configure-on-demand :app:assembleDebug
 ```
 
-生成 `app/build/outputs/apk/debug/app-debug.apk`。
+生成 `platform/android/build/outputs/apk/debug/app-debug.apk`。
 
 ## iOS
 

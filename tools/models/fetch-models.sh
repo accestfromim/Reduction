@@ -113,20 +113,20 @@ if [ "${1:-}" = --desktop ]; then
   exit 0
 fi
 
-place_tts "$ROOT/app/src/main/assets/tts-aishell3" || missing=1
+place_tts "$ROOT/platform/android/src/main/assets/tts-aishell3" || missing=1
 
 obtain "$LIBRARY_URL" sherpa-onnx-2.0.1.aar "$LIBRARY_SHA" &&
-  { mkdir -p "$ROOT/app/libs"; cp -f "$CACHE/sherpa-onnx-2.0.1.aar" "$ROOT/app/libs/sherpa-onnx-arm64.aar"; } &&
-  echo "placed  app/libs/sherpa-onnx-arm64.aar"
+  { mkdir -p "$ROOT/platform/android/libs"; cp -f "$CACHE/sherpa-onnx-2.0.1.aar" "$ROOT/platform/android/libs/sherpa-onnx-arm64.aar"; } &&
+  echo "placed  platform/android/libs/sherpa-onnx-arm64.aar"
 
 obtain "$VAD_URL" silero_vad.onnx "$VAD_SHA" &&
-  { mkdir -p "$ROOT/app/src/main/assets/vad"; cp -f "$CACHE/silero_vad.onnx" "$ROOT/app/src/main/assets/vad/silero_vad.onnx"; } &&
-  echo "placed  app/src/main/assets/vad/silero_vad.onnx"
+  { mkdir -p "$ROOT/platform/android/src/main/assets/vad"; cp -f "$CACHE/silero_vad.onnx" "$ROOT/platform/android/src/main/assets/vad/silero_vad.onnx"; } &&
+  echo "placed  platform/android/src/main/assets/vad/silero_vad.onnx"
 
 obtain "$ENGLISH_URL" kws-english.tar.bz2 "$ENGLISH_SHA" &&
-  place_keywords kws-english.tar.bz2 "$ENGLISH_DIR" app/src/main/assets/kws-en "$ENGLISH_KEYWORDS"
+  place_keywords kws-english.tar.bz2 "$ENGLISH_DIR" platform/android/src/main/assets/kws-en "$ENGLISH_KEYWORDS"
 
 obtain "$CHINESE_URL" kws-chinese.tar.bz2 "$CHINESE_SHA" &&
-  place_keywords kws-chinese.tar.bz2 "$CHINESE_DIR" app/src/main/assets/kws "$CHINESE_KEYWORDS"
+  place_keywords kws-chinese.tar.bz2 "$CHINESE_DIR" platform/android/src/main/assets/kws "$CHINESE_KEYWORDS"
 
 [ "$missing" = 0 ] && echo "all there" || { echo "run without --check to fetch what is missing"; exit 1; }

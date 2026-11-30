@@ -49,7 +49,7 @@
   - 录音和视频只能在卡片页播放，助手看不到内容
   - 挂进来的 SVG 文件，助手 `read_card` 时拿到的是它的源码（模型不收 SVG 当图片）；要看画出来的样子，用 `render_article` 出图
 - 文章：任何一张卡片都可以排进文章模板，看它发布时的样子，出成发布用的长图。卡片的 Markdown（或 HTML）是唯一的来源，排版只读它，不写回
-  - **排版只有一处代码**：`app/src/main/assets/article/build.js` 的 `ArticleBuild.page()`。卡片里的预览、助手的出图工具、命令行出图，用的都是它和同一份模板，所以三处是同一个页面
+  - **排版只有一处代码**：`platform/android/src/main/assets/article/build.js` 的 `ArticleBuild.page()`。卡片里的预览、助手的出图工具、命令行出图，用的都是它和同一份模板，所以三处是同一个页面
   - **模板**：自带的是 `article/template.html` 和 `article.css`，版心 540 像素宽，按两倍出图，长图宽 1080 像素；标题取正文第一个 `# ` 标题。有卡片「文章模板/template.html」「文章模板/article.css」时用卡片里的，删掉卡片就回到自带的。模板里 `{{style}}`、`{{body}}` 各一处，`{{title}}` 两处，不满足时退回自带模板并说明
   - **SVG**：正文里直接写的 `<svg>…</svg>`、标成 svg 的代码块、挂进卡片的 .svg 文件，都画成图。图里的脚本和事件属性在渲染前清掉，`foreignObject` 不收。别的语言的代码块里出现的 `<svg>` 照旧是代码。卡片的原文视图和助手回复里同样如此
   - **预览**：卡片阅读时的“预览”按钮；再点“原文”回到正文。打开卡片时总是原文；卡片被改动时预览跟着重排
@@ -252,7 +252,7 @@ assets/js/ui/ui.js, markdown.js, splash.js（启动动画落进图标框）
 - 耳机常驻唤醒期间复用通话路由。单次使用耳机录音时，关麦确认音播放后才释放路由。
 - `VoiceMachineTest` 逐条检查每个转换，并用任意事件顺序验证：每次开始的录音恰好以一个“好的”结束，空闲时一定在听唤醒词。
 - 回复文本由 App 同时送给界面和朗读，JS 不参与朗读分句。
-- 回复只有一种：要念出来的话。App 把它整条朗读，界面原样显示；需要留下来看的证据由助手写进卡片。每个工具都多带一个 `summary` 参数，由助手填写，是界面上那一行摘要的来源。系统提示在 `feature/chat/model/SystemPrompt.kt`，改动后用 `REDUCTION_APPROVE_PROMPTS=app/src/test/resources` 跑 `SystemPromptTest` 更新参考文本，diff 即审阅对象。
+- 回复只有一种：要念出来的话。App 把它整条朗读，界面原样显示；需要留下来看的证据由助手写进卡片。每个工具都多带一个 `summary` 参数，由助手填写，是界面上那一行摘要的来源。系统提示在 `feature/chat/model/SystemPrompt.kt`，改动后用 `REDUCTION_APPROVE_PROMPTS=platform/android/src/test/resources` 跑 `SystemPromptTest` 更新参考文本，diff 即审阅对象。
 - 下层不 import 上层：`hardware/` 与 `model/` 不依赖 `feature/`、`ui/`。
 - 子代理经 `assets/harness/run-agent.sh` 启动。Linux 和 WSL 直接以登录用户运行，macOS 使用 Anthropic Sandbox Runtime。
 - 会话状态由 `assets/harness/session-status.py` 从执行电脑提取，只读脚本开头 `SOURCES` 列出的三处会话记录；电脑需装有 `python3`。

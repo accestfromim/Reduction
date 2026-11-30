@@ -24,9 +24,9 @@
 
 ## 二、最重要的一件事：一份引擎，两个壳
 
-对话、提示词、工具、卡片、待办、sub agent、朗读，是**同一份 Kotlin 源码**。手机直接编译它；电脑端的 `desktop/build.gradle.kts` 把 `app/src/main/java` 里不依赖安卓的文件点名编进去，再配一个本机 HTTP 服务当壳。
+对话、提示词、工具、卡片、待办、sub agent、朗读，是**同一份 Kotlin 源码**。手机直接编译它；电脑端的 `desktop/build.gradle.kts` 把 `platform/android/src/main/java` 里不依赖安卓的文件点名编进去，再配一个本机 HTTP 服务当壳。
 
-界面也是**同一套网页**（`app/src/main/assets`）。手机用 WebView 显示，电脑用桌宠里的 WebView2 显示。页面通过 `window.Android` 调原生；电脑端由 `desktop/src/main/resources/desktop.js` 冒充这个对象，把调用转成对本机服务的请求。
+界面也是**同一套网页**（`platform/android/src/main/assets`）。手机用 WebView 显示，电脑用桌宠里的 WebView2 显示。页面通过 `window.Android` 调原生；电脑端由 `desktop/src/main/resources/desktop.js` 冒充这个对象，把调用转成对本机服务的请求。
 
 由此得出三条规矩：
 
@@ -53,7 +53,7 @@
 ## 四、仓库地图
 
 ```
-app/src/main/java/com/mindtravel/reduction/
+platform/android/src/main/java/com/mindtravel/reduction/
   app/AppCore.kt            手机端总装配：谁依赖谁都在这里
   feature/voice/            语音状态机（VoiceMachine 是纯函数）、录音、提示音
   feature/chat/             对话、提示词、工具、卡片存储
@@ -64,7 +64,7 @@ app/src/main/java/com/mindtravel/reduction/
   feature/sync/             手机与电脑之间的数据交换
   feature/article/          把卡片排成文章、出长图
   ui/bridge/                页面能调的原生方法
-app/src/main/assets/        网页界面、文章模板、电脑上运行的脚本（harness/）
+platform/android/src/main/assets/        网页界面、文章模板、电脑上运行的脚本（harness/）
 desktop/                    电脑端：Main.kt 是服务，pet.cs 是桌宠，install.sh 负责安装
 tools/                      发版、取模型、页面预览、出长图
 docs/                       本文、DEVELOPMENT.md、THIRD_PARTY.md
@@ -94,7 +94,7 @@ desktop/install.sh               # 电脑端：构建、编译桌宠、装图标
 | 单元测试和 lint | `./gradlew :app:testDebugUnitTest :app:lintDebug` |
 | 电脑端能否编译 | `./gradlew :desktop:installDist` |
 | 页面行为（假桥，无需手机） | `node tools/ui-preview/run.js` |
-| 提示词改动后更新基准文本 | `REDUCTION_APPROVE_PROMPTS=$PWD/app/src/test/resources ./gradlew :app:testDebugUnitTest --tests '*SystemPromptTest*'` |
+| 提示词改动后更新基准文本 | `REDUCTION_APPROVE_PROMPTS=$PWD/platform/android/src/test/resources ./gradlew :app:testDebugUnitTest --tests '*SystemPromptTest*'` |
 | 出一张文章长图 | `node tools/article/render.mjs 稿子.md -o 图.png --media 附件目录` |
 
 系统提示词是逐字比对的：改了 `SystemPrompt.kt` 不更新基准文本，测试必然失败。更新后要看一眼三个 `system-prompt-*.txt` 的差异是不是你想要的。

@@ -39,7 +39,7 @@ build_android_package() {
     [[ ! -e $APK_FILE ]] || { echo "$APK_FILE already exists" >&2; return 1; }
     $GRADLE --no-daemon -PappVersionCode="$APK_VERSION_CODE" -PappVersionName="$APK_VERSION_NAME" \
         -PupdateManifestUrl="$REDUCTION_UPDATE_MANIFEST" "$@" ":app:assemble${variant^}"
-    local output="app/build/outputs/apk/$variant"
+    local output="platform/android/build/outputs/apk/$variant"
     local built="$output/app-$variant.apk"
     [[ -s $built ]] || { echo "Missing signed APK at $built" >&2; return 1; }
     python3 - "$output/output-metadata.json" "${built##*/}" "$APK_VERSION_NAME" "$APK_VERSION_CODE" <<'PY'
