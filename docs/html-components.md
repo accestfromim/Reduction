@@ -77,7 +77,7 @@ CARD 固定黑底白字，与 Reduction 背景一致。渲染器移除卡片自�
 
 ## 维护入口
 
-共享渲染入口是 `platform/android/src/main/assets/js/components/html/index.js`，负责清理文档、挂载隔离页面和解析附件。`chart-table.js` 根据表格数据绘图。`features/cards/html-fields.js` 让用户直接点页面文字编辑，只把文本变化写回源文档。编辑表格会重绘对应的图，播放器保留在原位。`features/cards/cards.js` 负责导航、草稿和自动保存。
+共享渲染入口是 `plugin/standard/ui/resources/js/components/html/index.js`，负责清理文档、挂载隔离页面和解析附件。`chart-table.js` 根据表格数据绘图。`features/cards/html-fields.js` 让用户直接点页面文字编辑，只把文本变化写回源文档。编辑表格会重绘对应的图，播放器保留在原位。`features/cards/cards.js` 负责导航、草稿和自动保存。
 
 桌面生产实现位于 `desktop/card/`。blocks.py 将结构化字段写回 HTML，files.py 处理附件和交付文件，render/export.mjs 负责浏览器渲染。渲染器使用本目录自己的 package-lock.json 安装运行依赖。编辑器的图表校验和浏览器绘图共用 chart-table.js 中的 chartData。Kotlin 宿主通过 CardWorker.kt 启动相应工作进程。运行 `python3 -B desktop/card/check.py` 可验证附件与五种导出。
 

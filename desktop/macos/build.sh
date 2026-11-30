@@ -32,12 +32,12 @@ cp "$HERE/PetLens.metal" "$RESOURCES/PetLens.metal"
 cp "$ROOT/LICENSE" "$RESOURCES/LICENSE"
 cp "$LIBS/"*.jar "$RESOURCES/service/"
 cp -R "$ROOT/desktop/build/install/reduction/models" "$RESOURCES/models"
-mkdir -p "$RESOURCES/desktop/card/render" "$RESOURCES/platform/android/src/main/assets/js/components" "$RESOURCES/platform/android/src/main/assets/vendor"
+mkdir -p "$RESOURCES/desktop/card/render" "$RESOURCES/plugin/standard/ui/resources/js/components" "$RESOURCES/plugin/standard/ui/resources/vendor"
 cp "$ROOT/desktop/card/"*.py "$ROOT/desktop/card/"*.mjs "$RESOURCES/desktop/card/"
 cp "$ROOT/desktop/card/render/"*.mjs "$ROOT/desktop/card/render/"package*.json "$RESOURCES/desktop/card/render/"
 npm ci --prefix "$RESOURCES/desktop/card/render" --omit=dev --ignore-scripts --prefer-offline --no-audit --no-fund
-cp -R "$ROOT/platform/android/src/main/assets/js/components/html" "$RESOURCES/platform/android/src/main/assets/js/components/"
-cp "$ROOT/platform/android/src/main/assets/vendor/purify.min.js" "$RESOURCES/platform/android/src/main/assets/vendor/"
+cp -R "$ROOT/plugin/standard/ui/resources/js/components/html" "$RESOURCES/plugin/standard/ui/resources/js/components/"
+cp "$ROOT/plugin/standard/ui/resources/vendor/purify.min.js" "$RESOURCES/plugin/standard/ui/resources/vendor/"
 
 MODULES="$("$JAVA_HOME/bin/jdeps" --ignore-missing-deps --multi-release 17 --print-module-deps "$LIBS/"*.jar)"
 "$JAVA_HOME/bin/jlink" --add-modules "$MODULES,jdk.crypto.ec" --strip-debug --no-header-files --no-man-pages \

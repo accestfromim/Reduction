@@ -18,7 +18,21 @@ val apkVersion = Properties().apply {
 val appVersionCode = providers.gradleProperty("appVersionCode").getOrElse(apkVersion.getProperty("appVersionCode")).toInt()
 val appVersionName = providers.gradleProperty("appVersionName").getOrElse(apkVersion.getProperty("appVersionName"))
 
+val sharedJvmRoots: List<File> by rootProject.extra
+val sharedAssetDirs: List<File> by rootProject.extra
+
 android {
+    sourceSets.getByName("main") {
+        java.srcDirs(sharedJvmRoots.map { it.resolve("src") })
+        assets.srcDirs(sharedAssetDirs)
+        resources.srcDir(rootProject.file("plugin/model/adapters/resources"))
+        res.srcDir(rootProject.file("plugin/standard/voice/resources/android"))
+    }
+    sourceSets.getByName("test") {
+        java.srcDirs(sharedJvmRoots.map { it.resolve("test") })
+        resources.srcDir(rootProject.file("plugin/standard/chat/test/resources"))
+    }
+
     namespace = "com.mindtravel.reduction"
     compileSdk = 35
 
@@ -87,6 +101,11 @@ android {
         // The C and C++ API libraries in the AAR are never loaded.
         jniLibs.excludes += setOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so")
     }
+}
+
+// Filesystem fixtures are addressed from the checkout, including shared web and harness resources.
+tasks.withType<Test>().configureEach {
+    workingDir(rootProject.projectDir)
 }
 
 val prepareSpeechAssets by tasks.registering(Exec::class) {

@@ -1,4 +1,4 @@
-import {chartData} from '../../platform/android/src/main/assets/js/components/html/chart-table.js';
+import {chartData} from '../../plugin/standard/ui/resources/js/components/html/chart-table.js';
 let input = '';
 process.stdin.setEncoding('utf8');
 for await (const chunk of process.stdin) input += chunk;

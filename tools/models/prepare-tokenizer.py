@@ -11,7 +11,7 @@ from pathlib import Path
 
 URL = "https://cdn.deepseek.com/api-docs/deepseek_v4_tokenizer.zip"
 SHA256 = "e7310d1dafe0a86d8a5629fe78a7c763760f651db9b8682718a1781dcd6fe495"
-OUTPUT = Path(__file__).resolve().parents[2] / "platform/android/src/main/resources/deepseek/v4.bpe.gz"
+OUTPUT = Path(__file__).resolve().parents[2] / "plugin/model/adapters/resources/deepseek/v4.bpe.gz"
 
 
 def convert(archive):

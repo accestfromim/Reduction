@@ -18,7 +18,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const assets = path.resolve(here, '../../platform/android/src/main/assets');
+const assets = path.resolve(here, '../../plugin/standard/ui/resources');
 const args = process.argv.slice(2);
 const take = (flag) => { const at = args.indexOf(flag); return at < 0 ? '' : args.splice(at, 2)[1]; };
 const out = take('-o'), mediaDir = take('--media'), htmlOut = take('--html'), templateFile = take('--template'), styleFile = take('--style');
@@ -28,7 +28,7 @@ const target = path.resolve(out || source.replace(/\.[^.]*$/, '') + '.png');
 const asset = (name) => fs.readFileSync(path.join(assets, name), 'utf-8');
 const text = fs.readFileSync(source, 'utf-8');
 
-// The same filling-in the app does (feature/article/ArticleBuilder.kt).
+// The same filling-in the app does (plugin/standard/cards/src/export/ArticleBuilder.kt).
 const script = (code) => code.replace(/<\/script/gi, '<\\/script');
 const carried = (value) => Buffer.from(value, 'utf-8').toString('base64');
 const katexStyle = asset('vendor/katex/katex.min.css').replace(/url\(([^)]+)\)/g, (_, file) =>

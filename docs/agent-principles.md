@@ -31,7 +31,7 @@
 
 ## 2. Sub agent 的能力与边界
 
-子代理通过 `platform/android/src/main/assets/harness/run-agent.sh` 在选定的项目目录或自己的资料目录中启动。手机检查工作目录是否已授权，并在任务说明中列出各个目录的读写范围。每个任务有独立的任务卡和交付目录。
+子代理通过 `plugin/harness/resources/harness/run-agent.sh` 在选定的项目目录或自己的资料目录中启动。手机检查工作目录是否已授权，并在任务说明中列出各个目录的读写范围。每个任务有独立的任务卡和交付目录。
 
 - Linux 和 WSL 直接以执行电脑的登录用户启动执行器。只读分析和允许修改是交给执行器的任务指令。执行器按自身的沙箱和审批配置工作。执行器未启用沙箱时，可以访问登录账号有权访问的文件，包括家目录和 WSL 挂载的 Windows 文件。
 - macOS 使用 Anthropic Sandbox Runtime 强制执行目录规则。计划任务的项目目录只读，执行器可以通过任务专属的交付目录提交结果。
@@ -77,7 +77,7 @@ super agent 调遣 sub agent 只有一个接口 `run_agent`。sub agent 在电�
 
 super agent 可以查看电脑上其它编程会话（Claude、codex、opencode）各自的状态，接口是 `session_status`。
 
-- 电脑上的脚本 `platform/android/src/main/assets/harness/session-status.py` 读会话记录，交回每个会话的摘要：最后活动时间、状态（等用户输入、工具运行中、模型处理中、可能卡住、出错停下）、用户和助手最后一句话的开头。
+- 电脑上的脚本 `plugin/harness/resources/harness/session-status.py` 读会话记录，交回每个会话的摘要：最后活动时间、状态（等用户输入、工具运行中、模型处理中、可能卡住、出错停下）、用户和助手最后一句话的开头。
 - 会话原文不离开电脑，super agent 和 sub agent 都读不到。判断“做到哪、卡没卡住”只需要摘要。
 - 脚本只读白名单里的三处：`~/.claude/projects`、`~/.codex/sessions`、opencode 数据库里的会话表。白名单是脚本开头的 `SOURCES`，增加一类会话只改这一处。
 - 摘要里形似密钥、令牌、口令的字符串一律隐去。

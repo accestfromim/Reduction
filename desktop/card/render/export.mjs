@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const chunks = [];
 for await (const chunk of process.stdin) chunks.push(chunk);
 const task = JSON.parse(Buffer.concat(chunks));
-const assets = fileURLToPath(new URL('../../../platform/android/src/main/assets', import.meta.url));
+const assets = fileURLToPath(new URL('../../../plugin/standard/ui/resources', import.meta.url));
 const modules = new Set(['/vendor/purify.min.js', '/js/components/html/index.js', '/js/components/html/chart-table.js']);
 const executablePath = process.env.CHROME_PATH || (process.platform === 'darwin'
   ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : '/usr/bin/google-chrome');

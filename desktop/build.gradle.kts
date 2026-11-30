@@ -1,52 +1,18 @@
 // Reduction on a computer: the same conversation core as the phone app, served to a browser.
-// The core's sources are compiled straight from the app module: one copy of the code, two hosts.
 plugins {
     id("org.jetbrains.kotlin.jvm")
     application
 }
 
-val core = "../platform/android/src/main/java"
+val sharedJvmRoots: List<File> by rootProject.extra
+val sharedAssetDirs: List<File> by rootProject.extra
 
 sourceSets {
     main {
-        kotlin {
-            srcDir(core)
-            // Everything that does not need Android.
-            include("com/mindtravel/reduction/desktop/**")
-            include("com/mindtravel/reduction/core/**")
-            include("com/mindtravel/reduction/model/DeepSeekHttp.kt")
-            include("com/mindtravel/reduction/model/ModelGraph.kt")
-            include("com/mindtravel/reduction/model/chat/**")
-            include("com/mindtravel/reduction/model/voice/DeepSeekAudioApi.kt")
-            include("com/mindtravel/reduction/model/voice/TtsSynthesizer.kt")
-            include("com/mindtravel/reduction/model/voice/TtsCache.kt")
-            include("com/mindtravel/reduction/feature/chat/**")
-            include("com/mindtravel/reduction/feature/sync/DataSync.kt")
-            include("com/mindtravel/reduction/feature/article/**")
-            include("com/mindtravel/reduction/feature/memo/data/**")
-            include("com/mindtravel/reduction/feature/memo/MemoCard.kt")
-            include("com/mindtravel/reduction/feature/memo/MemoTool.kt")
-            include("com/mindtravel/reduction/feature/memo/MemoView.kt")
-            include("com/mindtravel/reduction/feature/voice/ReplyStreamer.kt")
-            include("com/mindtravel/reduction/feature/voice/SentenceSplitter.kt")
-            include("com/mindtravel/reduction/feature/voice/SpeechTextExtractor.kt")
-            include("com/mindtravel/reduction/feature/voice/SpeechController.kt")
-            include("com/mindtravel/reduction/feature/voice/SpokenCues.kt")
-            include("com/mindtravel/reduction/feature/voice/EndWords.kt")
-            include("com/mindtravel/reduction/hardware/audio/Loudness.kt")
-            include("com/mindtravel/reduction/hardware/audio/SpeechOutput.kt")
-            include("com/mindtravel/reduction/hardware/audio/WavPcm.kt")
-            include("com/mindtravel/reduction/hardware/pc/PcGateway.kt")
-            include("com/mindtravel/reduction/hardware/pc/PcInfo.kt")
-            include("com/mindtravel/reduction/hardware/pc/PcProfile.kt")
-        }
-        resources {
-            srcDir("../platform/android/src/main/resources")
-            // The page, the scripts that run sub agents, and the bundled cue recordings, as the phone has them.
-            srcDir("../platform/android/src/main/assets")
-            srcDir("../platform/android/src/main/res/raw")
-            exclude("kws/**", "kws-en/**", "vad/**", "tts-aishell3/**")
-        }
+        kotlin.srcDirs(sharedJvmRoots.map { it.resolve("src") })
+        resources.srcDirs(sharedAssetDirs)
+        resources.srcDir(rootProject.file("plugin/model/adapters/resources"))
+        resources.srcDir(rootProject.file("plugin/standard/voice/resources/android/raw"))
     }
 }
 
